@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17552739437"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17552739437');
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créd + Solutions - Prêts Facilités</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+        .loan-card {
+            transition: all 0.3s ease;
+        }
+        .loan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+<!-- Header/Navigation -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+    <div class="flex items-center">
+      <i class="fas fa-hand-holding-usd text-blue-600 text-3xl mr-2"></i>
+      <h1 class="text-2xl font-bold text-blue-600">Créd+<span class="text-blue-800">Solutions</span></h1>
+    </div>
+
+    <!-- Nav desktop -->
+    <nav class="hidden md:flex space-x-8 items-center">
+      <a href="#avantages" class="font-medium hover:text-blue-600 transition">Avantages</a>
+      <a href="#comment-fonctionne" class="font-medium hover:text-blue-600 transition">Fonctionnement</a>
+      <a href="#simulateur" class="font-medium hover:text-blue-600 transition">Simulateur</a>
+      <a href="#about" class="font-medium hover:text-blue-600 transition">À propos de nous</a>
+      <a href="politique.html" class="font-medium hover:text-blue-600 transition">Confidentialité</a>
+      <!-- Botão à direita -->
+<a href="#simulateur"
+   target="_blank"
+   rel="noopener"
+   class="ml-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-md shadow-lg
+          animate-pulse transition">
+  Demander le crédit
+</a>
+
+    </nav>
+
+    <!-- Botão hamburger (mobile) -->
+    <button id="navToggle" class="md:hidden text-blue-600 p-2" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu">
+      <!-- ícone simples (fontawesome ou SVG) -->
+      <i class="fas fa-bars text-2xl"></i>
+    </button>
+  </div>
+
+  <!-- Menu móvel (inicia oculto) -->
+  <nav id="mobileMenu" class="md:hidden hidden bg-white border-t shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+      <a href="#avantages" class="font-medium hover:text-blue-600 transition">Avantages</a>
+      <a href="#comment-fonctionne" class="font-medium hover:text-blue-600 transition">Fonctionnement</a>
+      <a href="#simulateur" class="font-medium hover:text-blue-600 transition">Simulateur</a>
+      <a href="#about" class="font-medium hover:text-blue-600 transition">À propos de nous</a>
+      <a href="politique.html" class="font-medium hover:text-blue-600 transition">Confidentialité</a>
+      <!-- Botão à direita -->
+<a href="https://buy.stripe.com/8x25kDa7k8EC4HL6Ck8N200"
+   target="_blank"
+   rel="noopener"
+   class="ml-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-md shadow-lg
+          animate-pulse transition">
+  Demander le crédit
+</a>
+    </div>
+  </nav>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">🚨 Êtes-vous inscrit à l'Office des Poursuites en Suisse ? 🚨</h2>
+                <p class="text-xl mb-8 opacity-90">Avec Cred Solutions, vous pouvez quand même obtenir votre crédit!Frais uniques de seulement 50 CHF et libération jusqu'à 15 000 CHF sur votre compte.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#simulateur" class="bg-white text-blue-600 font-bold py-3 px-6 rounded-lg text-center hover:bg-gray-100 transition duration-300">
+                        Demander Maintenant <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#comment-fonctionne" class="border-2 border-white text-white font-bold py-3 px-6 rounded-lg text-center hover:bg-white hover:text-blue-600 transition duration-300">
+                        En Savoir Plus
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-yellow-400 rounded-full opacity-20"></div>
+                    <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-green-400 rounded-full opacity-20"></div>
+                    <img src="capa.png" class="rounded-xl shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Statistiques & Fonds Disponibles -->
+<section class="bg-gray-50 py-10">
+  <div class="max-w-5xl mx-auto px-4 text-center">
+
+    <h3 class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-8">
+      📊 Indicateurs clés - Exercice 2025
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Total initial -->
+      <div class="bg-white rounded-xl shadow-lg p-6">
+        <p class="text-sm uppercase tracking-wide text-gray-500 mb-2">
+         Volume de financement initial 
+        </p>
+        <p class="text-4xl font-extrabold text-gray-800">
+          <span class="counter" data-target="5000000">0</span> CHF
+        </p>
+      </div>
+
+      <!-- Pessoas atendidas -->
+      <div class="bg-white rounded-xl shadow-lg p-6">
+        <p class="text-sm uppercase tracking-wide text-gray-500 mb-2">
+          Dossiers financés en 2025
+        </p>
+        <p class="text-4xl font-extrabold text-blue-600">
+          <span class="counter" data-target="432">0</span>
+        </p>
+      </div>
+
+      <!-- Valor restante -->
+      <div class="bg-white rounded-xl shadow-lg p-6 border-2 border-red-500">
+        <p class="text-sm uppercase tracking-wide text-gray-500 mb-2">
+          Volume disponible à fin 2025
+        </p>
+        <p class="text-4xl font-extrabold text-red-600">
+          <span class="counter" data-target="675000">0</span> CHF
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+    
+<!-- About Us Section -->
+<section id="about" class="py-16 bg-blue-50">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <div class="md:flex md:items-center md:space-x-12">
+      
+      <!-- Imagem à esquerda -->
+      <div class="md:w-1/2 mb-8 md:mb-0">
+        <img src="equipe.png" 
+             alt="Equipe Créd+Solutions" class="rounded-xl shadow-lg">
+      </div>
+
+      <!-- Texto à direita -->
+      <div class="md:w-1/2">
+        <h2 class="text-3xl font-bold text-blue-600 mb-6 animate-fadeIn">À propos de Créd+Solutions</h2>
+     <p class="text-lg text-gray-700 mb-4 animate-fadeIn delay-200">
+  Créd+Solutions est un courtier financier suisse reconnu, spécialisé dans l’accompagnement des particuliers souhaitant accéder à des crédits rapides, sécurisés et transparents. 
+  Nous intervenons notamment auprès de clients confrontés à des poursuites, tout en respectant strictement les normes légales et financières suisses.
+</p>
+
+<p class="text-lg text-gray-700 mb-4 animate-fadeIn delay-400">
+  Grâce à notre expertise, nous sommes en mesure d’analyser des situations financières variées, y compris celles impliquant des poursuites, des refus bancaires ou un accès limité au crédit traditionnel. 
+  Chaque demande est étudiée de manière individuelle afin de proposer une solution adaptée et responsable.
+</p>
+
+<p class="text-lg text-gray-700 animate-fadeIn delay-600">
+  Notre équipe d’experts vous accompagne à chaque étape : de la simulation du crédit et de l’évaluation de votre situation, 
+  au paiement de la taxe administrative, jusqu’à l’approbation finale et au versement des fonds.
+</p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tailwind Animation CSS -->
+<style>
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 1s ease forwards;
+}
+.delay-200 { animation-delay: 0.2s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-800 { animation-delay: 0.8s; }
+</style>
+
+<!-- Trust & Security Badges Section -->
+<section id="trust" class="py-16 bg-white">
+  <div class="container mx-auto px-4 max-w-4xl text-center">
+    <h2 class="text-3xl font-bold mb-12 text-blue-600">Sécurité et Conformité</h2>
+    <p class="text-gray-700 mb-8">
+      Nous respectons les normes suisses et européennes pour garantir que vos données et votre crédit soient totalement sécurisés.
+    </p>
+
+    <!-- Section de selos de sécurité / certificação -->
+    <div class="overflow-hidden relative">
+      <div class="flex animate-scroll whitespace-nowrap items-center">
+        <!-- SSL / segurança web -->
+        <img src="https://tse3.mm.bing.net/th/id/OIP.x1mqfLTSBgsMOJTJxvHLowAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
+             alt="SSL Secure Badge" class="mx-8 h-24 inline-block">
+             <!-- SSL / segurança web -->
+        <img src="https://as1.ftcdn.net/v2/jpg/04/49/93/12/1000_F_449931205_MU38hN2HChd8zcC1As7dkoP5khCTBAIw.jpg"
+             alt="SSL Secure Badge" class="mx-8 h-24 inline-block">
+        <!-- DigiCert Smart Seal -->
+        <img src="https://tse3.mm.bing.net/th/id/OIP.-pLYc3jV-MIq2LtyO1GZpwHaDd?rs=1&pid=ImgDetMain&o=7&rm=3"
+             alt="DigiCert Smart Seal" class="mx-8 h-24 inline-block" style="max-height: 96px;">
+        <!-- Selo de empresa registrada -->
+        <img src="https://patrip.org/wp-content/uploads/2023/03/Schweiz.jpg"
+             alt="Entreprise enregistrée - Sceau officiel" class="mx-8 h-24 inline-block">
+        <!-- Selo de conformidade financeira -->
+        <img src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/blogs/13387/images/OSmDcIs5SW6YliXk8II0_drf.jpg"
+             alt="Certificat financier conforme" class="mx-8 h-24 inline-block">
+        <!-- Repetição para loop contínuo -->
+        <img src="https://as1.ftcdn.net/v2/jpg/04/49/93/12/1000_F_449931205_MU38hN2HChd8zcC1As7dkoP5khCTBAIw.jpg"
+             alt="SSL Secure Badge" class="mx-8 h-24 inline-block">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.x1mqfLTSBgsMOJTJxvHLowAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
+             alt="DigiCert Smart Seal" class="mx-8 h-24 inline-block" style="max-height: 96px;">
+             
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-scroll {
+  display: inline-flex;
+  animation: scroll 20s linear infinite;
+}
+</style>
+
+
+    <!-- Benefits Section -->
+    <section id="avantages" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-600">Pourquoi choisir Créd+ Solutions?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="loan-card bg-white p-8 rounded-xl shadow-md text-center">
+                    <div class="bg-blue-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Processus rapide et transparent</h3>
+                    <p class="text-gray-600">Formulaire simple, taxe unique de 50 CHF et contact sous 24 heures.</p>
+                </div>
+                <div class="loan-card bg-white p-8 rounded-xl shadow-md text-center">
+                    <div class="bg-blue-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-user-shield text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Accès exclusif</h3>
+                    <p class="text-gray-600">Spécialisé dans la libération de crédit pour les personnes inscrites au Poursuite en Suisse.</p>
+                </div>
+                <div class="loan-card bg-white p-8 rounded-xl shadow-md text-center">
+                    <div class="bg-blue-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-money-bill-wave text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Équipe dédiée / Sans complication</h3>
+                    <p class="text-gray-600">Des professionnels expérimentés suivent chaque étape de votre demande / Nous intermédions tout le processus de libération de crédit pour vous.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- How It Works Section -->
+<section id="comment-fonctionne" class="py-16">
+  <div class="container mx-auto px-4">
+
+    <h2 class="text-3xl font-bold text-center mb-16 text-blue-600">
+      Comment ça marche?
+    </h2>
+
+    <!-- Steps lado a lado -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+
+      <!-- Step 1 -->
+      <div class="animate-fade-up" style="animation-delay: 0.1s;">
+        <div class="flex items-start mb-4">
+          <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">1</div>
+          <h3 class="text-lg font-bold">Souscrivez à nos services</h3>
+        </div>
+        <p class="text-gray-600">
+          Saisissez la valeur souhaitée dans notre simulateur et payez la taxe unique de 50 CHF.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="animate-fade-up" style="animation-delay: 0.3s;">
+        <div class="flex items-start mb-4">
+          <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">2</div>
+          <h3 class="text-lg font-bold">Notre équipe vous contacte</h3>
+        </div>
+        <p class="text-gray-600">
+          Sous 24 heures, notre équipe vous contactera par e-mail pour demander les documents.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="animate-fade-up" style="animation-delay: 0.5s;">
+        <div class="flex items-start mb-4">
+          <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">3</div>
+          <h3 class="text-lg font-bold">Recevez une offre de crédit</h3>
+        </div>
+        <p class="text-gray-600">
+          Nous analysons l’offre avec vous. La décision finale vous appartient.
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="animate-fade-up" style="animation-delay: 0.7s;">
+        <div class="flex items-start mb-4">
+          <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold">4</div>
+          <h3 class="text-lg font-bold">Signez le contrat</h3>
+        </div>
+        <p class="text-gray-600">
+          Après signature, période de rétractation de 10 jours. Ensuite, le crédit est versé.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Message final CENTRALIZADA -->
+    <div class="flex flex-col items-center text-center animate-fade-up" style="animation-delay: 0.9s;">
+      <h3 class="text-xl font-bold">
+        💳 Rapide • Sécurisé • Exclusif aux personnes inscrites aux poursuites
+      </h3>
+    </div>
+
+  </div>
+</section>
+
+
+
+    <!-- Loan Calculator Section -->
+    <section id="simulateur" class="py-16 bg-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 bg-blue-600 text-white p-8">
+                        <h2 class="text-2xl font-bold mb-6">Simulez votre prêt</h2>
+                        <div class="mb-6">
+                            <label for="loan-amount" class="block mb-2 font-medium">Valor desejado (CHF)</label>
+                            <input type="range" id="loan-amount" min="1000" max="15000" step="500" value="5000" class="w-full h-2 bg-blue-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between mt-2">
+                                <span>1.000</span>
+                                <span id="loan-amount-value" class="font-bold">5.000</span>
+                                <span>15.000</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="loan-term" class="block mb-2 font-medium">Parcelas</label>
+                            <select id="loan-term" class="w-full p-3 rounded-lg bg-blue-500 text-white border-none focus:ring-2 focus:ring-blue-300">
+                                <option value="6">6 meses</option>
+                                <option value="12" selected>12 meses</option>
+                                <option value="18">18 meses</option>
+                                <option value="24">24 meses</option>
+                                <option value="30">30 meses</option>
+                            </select>
+                        </div>
+                        <div class="bg-blue-700 p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span>Taxe administrative (payée lors de la demande):</span>
+                                <span class="font-bold">50 CHF</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span>Montant de la mensualité:</span>
+                                <span id="monthly-payment" class="font-bold">-</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg">
+                                <span>Total à payer:</span>
+                                <span id="total-payment">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-6">Demandez votre crédit</h3>
+                        <!-- Timeline -->
+<div class="mt-8">
+  <h4 class="text-xl font-bold text-blue-600 mb-4">Étapes du processus</h4>
+  <div class="flex items-center justify-between">
+    <!-- Step 1 -->
+    <div class="flex flex-col items-center text-center">
+      <div class="w-10 h-10 flex items-center justify-center bg-blue-600 text-white rounded-full mb-2">1</div>
+      <span>Paiement de la taxe</span>
+    </div>
+    <!-- Line -->
+    <div class="flex-1 h-1 bg-blue-300 mx-2"></div>
+    <!-- Step 2 -->
+    <div class="flex flex-col items-center text-center">
+      <div class="w-10 h-10 flex items-center justify-center bg-blue-600 text-white rounded-full mb-2">2</div>
+      <span>Envoi des documents</span>
+    </div>
+    <!-- Line -->
+    <div class="flex-1 h-1 bg-blue-300 mx-2"></div>
+    <!-- Step 3 -->
+    <div class="flex flex-col items-center text-center">
+      <div class="w-10 h-10 flex items-center justify-center bg-blue-600 text-white rounded-full mb-2">3</div>
+      <span>Approbation du crédit</span>
+    </div>
+  </div>
+</div>
+    <!-- Botão de solicitar crédito -->
+<div class="mt-8">
+  <a href="https://buy.stripe.com/8x25kDa7k8EC4HL6Ck8N200" target="_blank" class="w-full inline-block text-center bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-colors">
+    Demander le crédit
+  </a>
+</div>
+</section>
+
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-600">Ce que disent nos clients</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4">
+                            <i class="fas fa-user text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Marcelo S.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"C’est le meilleur investissement de 50 CHF que j’aie jamais fait ! J’avais vraiment besoin de cet argent, j’étais aux poursuites, et je l’ai reçu en six jours."</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4">
+                            <i class="fas fa-user text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Ana L.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Processus trés simple et transparent, le taux est vraiment unique. cela m'a beaucoup aidé."</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4">
+                            <i class="fas fa-user text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Josh K.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Excellente solution pour ceux qui ont des difficultés financières et qui avaient besoian d'argent de crédit rapide."</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+    <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4">
+            <i class="fas fa-user text-xl"></i>
+        </div>
+        <div>
+            <h4 class="font-bold">Sophie M.</h4>
+            <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+        </div>
+    </div>
+    <p class="text-gray-600">
+        ""J’ai payé les frais, envoyé les documents et en moins d’une semaine, 5’000 CHF ont été débloqués. Service très sérieux."
+"
+    </p>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow-md">
+    <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4">
+            <i class="fas fa-user text-xl"></i>
+        </div>
+        <div>
+            <h4 class="font-bold">David R.</h4>
+            <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+        </div>
+    </div>
+    <p class="text-gray-600">
+        "Très bonne alternative aux banques classiques. Tout est expliqué simplement et sans frais cachés."
+    </p>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow-md">
+    <div class="flex items-center mb-4">
+        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4">
+            <i class="fas fa-user text-xl"></i>
+        </div>
+        <div>
+            <h4 class="font-bold">Laura P.</h4>
+            <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+        </div>
+    </div>
+    <p class="text-gray-600">
+        "Je traversais une période compliquée et cette solution m’a vraiment aidée. Rapide, humain et efficace."
+    </p>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <h2 class="text-3xl font-bold text-center mb-12 text-blue-600">Foire aux questions</h2>
+      <div class="space-y-4">
+
+        <!-- Question 1 -->
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+          <button class="faq-question w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-medium flex justify-between items-center">
+            <span>Qui peut demander le crédit ?</span>
+            <span class="faq-icon transition-transform duration-300">&#9660;</span>
+          </button>
+          <div class="faq-answer p-4 hidden">
+            <p class="text-gray-600">
+              Tout résident suisse majeur peut demander un crédit, même en cas de poursuites. Chaque demande est évaluée individuellement.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+          <button class="faq-question w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-medium flex justify-between items-center">
+            <span>Quels sont les documents nécessaires ?</span>
+            <span class="faq-icon transition-transform duration-300">&#9660;</span>
+          </button>
+          <div class="faq-answer p-4 hidden">
+            <p class="text-gray-600">
+              Pièce d'identité valide (passeport ou carte d'identité), preuves de revenus (bulletins de salaire ou relevés bancaires) et justificatif de domicile récent.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+          <button class="faq-question w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-medium flex justify-between items-center">
+            <span>Quel est le taux d’intérêt appliqué au prêt ?</span>
+            <span class="faq-icon transition-transform duration-300">&#9660;</span>
+          </button>
+          <div class="faq-answer p-4 hidden">
+            <p class="text-gray-600">
+              Cred Solutions applique un taux d’intérêt compétitif et transparent, de 11,9 % à 16,9 % par an, calculé mensuellement. Une taxe administrative unique de 50 CHF est prélevée au début pour garantir un prêt rapide et sécurisé, même pour les personnes inscrites aux poursuites en Suisse.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+          <button class="faq-question w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-medium flex justify-between items-center">
+            <span>Comment puis-je payer mon prêt ?</span>
+            <span class="faq-icon transition-transform duration-300">&#9660;</span>
+          </button>
+          <div class="faq-answer p-4 hidden">
+            <p class="text-gray-600">
+              Le remboursement se fait mensuellement par virement bancaire ou prélèvement automatique. Vous pouvez définir le montant des mensualités et la durée du prêt lors de la simulation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+          <button class="faq-question w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-medium flex justify-between items-center">
+            <span>Pourquoi la taxe administrative est-elle prélevée ?</span>
+            <span class="faq-icon transition-transform duration-300">&#9660;</span>
+          </button>
+          <div class="faq-answer p-4 hidden">
+            <p class="text-gray-600">
+              La taxe administrative de 50 CHF sert à traiter votre demande et à retirer votre nom des poursuites. Il s’agit d’un paiement unique qui garantit que votre historique soit régularisé rapidement.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+          <button class="faq-question w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-medium flex justify-between items-center">
+            <span>Combien de temps avant l’approbation du crédit ?</span>
+            <span class="faq-icon transition-transform duration-300">&#9660;</span>
+          </button>
+          <div class="faq-answer p-4 hidden">
+            <p class="text-gray-600">
+              Le crédit est généralement libéré 5 jours ouvrables après la signature du contrat, une fois que tous les documents nécessaires ont été envoyés et approuvés.
+            </p>
+          </div>
+        </div>
+        <!-- Question 7 -->
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+          <button class="faq-question w-full text-left p-4 bg-gray-50 hover:bg-gray-100 font-medium flex justify-between items-center">
+            <span>Après le paiement de la taxe de 50 CHF, ai-je la garantie de recevoir le prêt ?</span>
+            <span class="faq-icon transition-transform duration-300">&#9660;</span>
+          </button>
+          <div class="faq-answer p-4 hidden">
+            <p class="text-gray-600">
+             Oui. Tous les clients qui paient la taxe de 50 CHF ont leur crédit débloqué. Le montant accordé dépend de la documentation fournie et peut atteindre jusqu’à 15 000 CHF.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-blue-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Prêt à demander votre prêt?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Avec seulement 50 CHF de frais pour régulariser votre nom au Poursuite, vous pouvez accéder jusqu’à 15 000 CHF sur votre compte, avec des taux d’intérêt compétitifs de seulement 11,9 % à 16,9 % par an.</p>
+            <a href="#simulateur" class="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition duration-300">
+                Demander Maintenant <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+   
+    <!-- Footer -->
+    <footer id="contato" class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-hand-holding-usd text-blue-400 text-3xl mr-2"></i>
+                        <h3 class="text-2xl font-bold">Créd+<span class="text-blue-400">Solutions</span></h3>
+                    </div>
+                    <p class="text-gray-400">Solutions financières rapides et transparentes pour les résidents en Suisse.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens Rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#avantages" class="text-gray-400 hover:text-white transition">Avantages</a></li>
+                        <li><a href="#comment fonctionne" class="text-gray-400 hover:text-white transition">Fonctionnement</a></li>
+                        <li><a href="#simulateur" class="text-gray-400 hover:text-white transition">simulateur</a></li>
+                        <li><a href="politique.html" class="text-gray-400 hover:text-white transition">Conditions d'Utilisation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contato</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-phone-alt mr-2 text-blue-400"></i> +41 76 277 18 37</li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2 text-blue-400"></i> contact@solutionscred.ch</li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-blue-400"></i>Genève, Suíça</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Heures d'Ouverture</h4>
+                    <p class="text-gray-400 mb-2">Lundi à Vendredi: 08:00 - 18:00</p>
+                    <p class="text-gray-400">Samedi: 09:00 - 12:00</p>
+                    <div class="flex space-x-4 mt-4">
+                     
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Créd+Solutions. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Loan Calculator
+        const loanAmountSlider = document.getElementById('loan-amount');
+        const loanAmountValue = document.getElementById('loan-amount-value');
+        const loanTermSelect = document.getElementById('loan-term');
+        const monthlyPayment = document.getElementById('monthly-payment');
+        const totalPayment = document.getElementById('total-payment');
+
+        function calculateLoan() {
+            const amount = parseInt(loanAmountSlider.value);
+            const term = parseInt(loanTermSelect.value);
+            const interestRate = 0.0125; // 1.25% monthly interest
+            
+            // Simple interest calculation for demo purposes
+            const totalInterest = amount * interestRate * term;
+            const total = amount + totalInterest + 50; // Adding the 50 CHF fee
+            const monthly = total / term;
+            
+            loanAmountValue.textContent = amount.toLocaleString('de-CH');
+            monthlyPayment.textContent = monthly.toLocaleString('de-CH', {style: 'currency', currency: 'CHF'});
+            totalPayment.textContent = total.toLocaleString('de-CH', {style: 'currency', currency: 'CHF'});
+        }
+
+        loanAmountSlider.addEventListener('input', calculateLoan);
+        loanTermSelect.addEventListener('change', calculateLoan);
+
+        // Initialize calculator
+        calculateLoan();
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                answer.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        
+       
+        // Smooth scrolling for anchor links
+       document.querySelectorAll('nav:not(#mobileMenu) a[href^="#"]').forEach(anchor => {
+           if (anchor.closest('#mobileMenu')) return;
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+(function () {
+    const btn = document.getElementById('navToggle');
+    const menu = document.getElementById('mobileMenu');
+
+    if (!btn || !menu) return;
+
+    btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+        btn.setAttribute(
+            'aria-expanded',
+            menu.classList.contains('hidden') ? 'false' : 'true'
+        );
+    });
+
+    // Fecha o menu ao clicar num link
+    menu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            menu.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    });
+})();
+
+
+</script>
+<script>
+  const counters = document.querySelectorAll('.counter');
+  const speed = 120; // quanto menor, mais rápido
+
+  const animateCounters = () => {
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      let count = 0;
+
+      const updateCount = () => {
+        const increment = target / speed;
+
+        if (count < target) {
+          count += increment;
+          counter.innerText = Math.ceil(count).toLocaleString('fr-CH');
+          setTimeout(updateCount, 20);
+        } else {
+          counter.innerText = target.toLocaleString('fr-CH');
+        }
+      };
+
+      updateCount();
+    });
+  };
+
+  // Ativa quando a seção entra na tela
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCounters();
+      observer.disconnect();
+    }
+  }, { threshold: 0.4 });
+
+  observer.observe(document.querySelector('.counter'));
+</script>
+
+    <!-- Botão WhatsApp Flutuante -->
+<a href="https://wa.me/41762771837" target="_blank" 
+   class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg flex items-center justify-center z-50 transition transform hover:scale-110">
+    <i class="fab fa-whatsapp text-2xl"></i>
+</a>
+
+
+</body>
+</html>
